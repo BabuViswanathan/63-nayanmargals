@@ -6,45 +6,164 @@
   <title>63 Nayanmargals | 63 நாயன்மார்கள்</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #fdfaf6; --card: #fff; --accent: #b45309; --text: #1c1917; --muted: #57534e; }
+    :root { --bg: #fdfaf6; --card: #fff; --accent: #b45309; --text: #1c1917; --muted: #57534e; --green: #15803d; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Noto Sans Tamil', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    header { background: var(--accent); color: #fff; padding: 1rem; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    .lang-btn { background: #fff; color: var(--accent); border: none; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; cursor: pointer; }
+    header { background: var(--accent); color: #fff; padding: 0.9rem 1rem; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .hdr-btns { display: flex; gap: 0.4rem; }
+    .btn-sm { background: #fff; color: var(--accent); border: none; padding: 0.4rem 0.7rem; border-radius: 20px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
     .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+    .progress-bar { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 0.65rem 1rem; border-radius: 10px; margin-bottom: 1rem; display: none; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600; }
     .search { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .card { background: var(--card); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; border: 2px solid transparent; }
+    .card.is-watched { border-color: #86efac; background: #f0fdf4; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
     .badge { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+    .watch-btn { border: 1px solid #d6d3d1; background: #fff; color: var(--muted); padding: 0.25rem 0.6rem; border-radius: 15px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .watch-btn.done { background: var(--green); color: #fff; border-color: var(--green); }
     .card h2 { margin: 0; font-size: 1.1rem; }
     .card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
     video { width: 100%; border-radius: 8px; background: #000; }
     .share { display: inline-block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-top: auto; }
+    /* Login Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
+    .modal { background: #fff; padding: 1.5rem; border-radius: 14px; width: 100%; max-width: 360px; }
+    .modal h3 { margin: 0 0 1rem; }
+    .modal input { width: 100%; padding: 0.7rem; margin-bottom: 0.75rem; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 1rem; }
+    .modal button { width: 100%; padding: 0.7rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-bottom: 0.5rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-sec { background: #e7e5e4; color: var(--text); }
+    #auth-err { color: #dc2626; font-size: 0.85rem; margin-bottom: 0.5rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1 id="site-title">பெரிய புராணம் • 63 நாயன்மார்கள்</h1>
-    <button class="lang-btn" onclick="toggleLang()" id="lang-btn">English</button>
+    <h1 id="site-title">63 நாயன்மார்கள்</h1>
+    <div class="hdr-btns">
+      <button class="btn-sm" onclick="openAuth()" id="auth-btn">Login</button>
+      <button class="btn-sm" onclick="toggleLang()" id="lang-btn">English</button>
+    </div>
   </header>
+
   <div class="container">
+    <div class="progress-bar" id="progress-bar">
+      <span id="progress-text"></span>
+      <button class="btn-sm" onclick="logout()" style="background:#b45309;color:#fff;">Logout</button>
+    </div>
     <input class="search" id="search" placeholder="தேடுங்கள் / Search Nayanmar..." oninput="render()" />
     <div class="grid" id="grid">Loading...</div>
   </div>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <h3 id="modal-title">Login / Sign Up</h3>
+      <div id="auth-err"></div>
+      <input id="u-name" placeholder="Username" autocapitalize="none" />
+      <input id="u-pass" type="password" placeholder="Password" />
+      <button class="btn-primary" onclick="submitAuth('login')">Login</button>
+      <button class="btn-sec" onclick="submitAuth('register')">Create New Account</button>
+      <button class="btn-sec" onclick="closeAuth()" style="background:transparent;">Cancel</button>
+    </div>
+  </div>
+
   <script>
-    let lang = "ta", items = [];
-    async function load() {
+    let lang = "ta", items = [], watched = new Set();
+    let token = localStorage.getItem("sessionToken") || "";
+    let username = localStorage.getItem("username") || "";
+
+    async function init() {
       const res = await fetch("/api/nayanmars");
       items = await res.json();
+      if (token) await loadWatched();
+      updateAuthUI();
       render();
     }
+
+    async function loadWatched() {
+      const res = await fetch("/api/watched", { headers: { "x-session-token": token } });
+      if (res.ok) {
+        watched = new Set(await res.json());
+      } else {
+        logout();
+      }
+    }
+
+    function openAuth() {
+      if (token) return;
+      document.getElementById("auth-err").textContent = "";
+      document.getElementById("modal-bg").style.display = "flex";
+    }
+    function closeAuth() { document.getElementById("modal-bg").style.display = "none"; }
+
+    async function submitAuth(mode) {
+      const u = document.getElementById("u-name").value;
+      const p = document.getElementById("u-pass").value;
+      const err = document.getElementById("auth-err");
+      err.textContent = "";
+      const res = await fetch(`/api/auth/${mode}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ username: u, password: p })
+      });
+      const data = await res.json();
+      if (!res.ok) { err.textContent = data.error || "Failed"; return; }
+      token = data.token;
+      username = data.username;
+      localStorage.setItem("sessionToken", token);
+      localStorage.setItem("username", username);
+      closeAuth();
+      await loadWatched();
+      updateAuthUI();
+      render();
+    }
+
+    function logout() {
+      token = ""; username = ""; watched = new Set();
+      localStorage.removeItem("sessionToken");
+      localStorage.removeItem("username");
+      updateAuthUI();
+      render();
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById("auth-btn");
+      const bar = document.getElementById("progress-bar");
+      if (token) {
+        btn.style.display = "none";
+        bar.style.display = "flex";
+        document.getElementById("progress-text").textContent = lang === "ta"
+          ? `${username} • ${watched.size} / 63 பார்த்தவை`
+          : `${username} • ${watched.size} / 63 Watched`;
+      } else {
+        btn.style.display = "inline-block";
+        btn.textContent = lang === "ta" ? "உள்நுழை" : "Login";
+        bar.style.display = "none";
+      }
+    }
+
+    async function toggleWatched(num, forceTrue = false) {
+      if (!token) { openAuth(); return; }
+      const nextState = forceTrue ? true : !watched.has(num);
+      if (nextState) watched.add(num); else watched.delete(num);
+      updateAuthUI();
+      render();
+      await fetch("/api/watched", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-session-token": token },
+        body: JSON.stringify({ number: num, watched: nextState })
+      });
+    }
+
     function toggleLang() {
       lang = lang === "ta" ? "en" : "ta";
-      document.getElementById("site-title").textContent = lang === "ta" ? "பெரிய புராணம் • 63 நாயன்மார்கள்" : "Periya Puranam • 63 Nayanmargals";
+      document.getElementById("site-title").textContent = lang === "ta" ? "63 நாயன்மார்கள்" : "63 Nayanmargals";
       document.getElementById("lang-btn").textContent = lang === "ta" ? "English" : "தமிழ்";
+      updateAuthUI();
       render();
     }
+
     function render() {
       const q = document.getElementById("search").value.toLowerCase();
       const filtered = items.filter(i => (i.name_ta + " " + i.name_en).toLowerCase().includes(q));
@@ -54,12 +173,18 @@
         const name = lang === "ta" ? i.name_ta : i.name_en;
         const poojai = lang === "ta" ? i.guru_poojai_ta : i.guru_poojai_en;
         const summary = lang === "ta" ? i.summary_ta : i.summary_en;
+        const isDone = watched.has(i.number);
         const shareText = encodeURIComponent(`${name} - ${location.href}`);
         return `
-          <div class="card">
-            <span class="badge">#${i.number} ${poojai ? "• " + poojai : ""}</span>
+          <div class="card ${isDone ? "is-watched" : ""}">
+            <div class="card-top">
+              <span class="badge">#${i.number} ${poojai ? "• " + poojai : ""}</span>
+              <button class="watch-btn ${isDone ? "done" : ""}" onclick="toggleWatched(${i.number})">
+                ${isDone ? (lang === "ta" ? "✓ பார்த்தது" : "✓ Watched") : (lang === "ta" ? "பார்த்ததாகக் குறி" : "Mark Watched")}
+              </button>
+            </div>
             <h2>${name}</h2>
-            ${i.video_key ? `<video controls playsinline preload="metadata" src="/media/${i.video_key}"></video>` : ""}
+            ${i.video_key ? `<video controls playsinline preload="metadata" src="/media/${i.video_key}" onended="if(token) toggleWatched(${i.number}, true)"></video>` : ""}
             <p>${summary}</p>
             <a class="share" href="https://wa.me/?text=${shareText}" target="_blank">
               ${lang === "ta" ? "WhatsApp-இல் பகிரவும்" : "Share on WhatsApp"}
@@ -67,7 +192,7 @@
           </div>`;
       }).join("");
     }
-    load();
+    init();
   </script>
 </body>
 </html>
