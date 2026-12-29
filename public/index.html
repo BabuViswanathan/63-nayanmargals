@@ -17,14 +17,14 @@
     .search { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; background: #fff; }
 
     /* Card Grid with Low-Opacity Background Image */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 0.9rem; }
+     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
     .card {
       position: relative;
       background: linear-gradient(145deg, #fffbeb, #fef3c7);
       border-radius: 14px;
       overflow: hidden;
-      min-height: 175px;
-      padding: 0.85rem;
+      min-height: 145px;
+      padding: 1rem 1.15rem;
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
       cursor: pointer;
       border: 2px solid transparent;
@@ -33,6 +33,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
     .card:active { transform: scale(0.98); }
     .card.is-watched { border-color: #22c55e; background: linear-gradient(145deg, #f0fdf4, #dcfce7); }
 
