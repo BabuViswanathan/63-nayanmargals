@@ -192,6 +192,11 @@
           ${i.summary_ta ? `<p>${i.summary_ta}</p>` : ""}
           ${i.summary_en ? `<p style="color:#57534e;">${i.summary_en}</p>` : ""}
         </div>
+        ${i.sekkizhar_puranam_ta ? `
+          <div style="background:#fef3c7;border-left:4px solid #b45309;padding:0.75rem;border-radius:8px;margin-bottom:0.85rem;font-size:0.9rem;line-height:1.65;">
+            <strong style="color:#92400e;display:block;margin-bottom:0.3rem;">சேக்கிழார் புராணம்</strong>
+            <div style="white-space:pre-line;">${i.sekkizhar_puranam_ta}</div>
+          </div>` : ""}
         <div class="action-row">
           <button class="btn ${isDone ? "btn-green" : "btn-sec"}" onclick="toggleWatched(${i.number})">
             ${isDone ? "✓ Watched / பார்த்தது" : "Mark Watched"}
