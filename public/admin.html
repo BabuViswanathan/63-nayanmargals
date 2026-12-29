@@ -84,8 +84,9 @@
       <label>Summary (English)</label>
       <textarea id="summary_en" rows="3" placeholder="Short English summary..."></textarea>
 
-      <label>சேக்கிழார் புராணம் (Sekkizhar Puranam)</label>
-      <textarea id="sekkizhar_puranam_ta" rows="4" placeholder="சேக்கிழார் புராணம் / பாடல்..."></textarea>
+      <label>திருத்தொண்டத்தொகை (Thiruthondathogai)</label>
+      <textarea id="thiruthondathogai_ta" rows="4" placeholder="திருத்தொண்டத்தொகை பாடல்..."></textarea>
+
 
       <div class="media-box">
         <label>Nayanmar Picture (Card Thumbnail)</label>
@@ -158,7 +159,7 @@
       document.getElementById("guru_poojai_en").value = n.guru_poojai_en || "";
       document.getElementById("summary_ta").value = n.summary_ta || "";
       document.getElementById("summary_en").value = n.summary_en || "";
-      document.getElementById("sekkizhar_puranam_ta").value = n.sekkizhar_puranam_ta || "";
+      document.getElementById("thiruthondathogai_ta").value = n.thiruthondathogai_ta || "";
       document.getElementById("published").checked = Boolean(n.published);
       document.getElementById("thumb-file").value = "";
       document.getElementById("video-file").value = "";
@@ -224,7 +225,7 @@
             guru_poojai_en: document.getElementById("guru_poojai_en").value,
             summary_ta: document.getElementById("summary_ta").value,
             summary_en: document.getElementById("summary_en").value,
-            sekkizhar_puranam_ta: document.getElementById("sekkizhar_puranam_ta").value,
+            thiruthondathogai_ta: document.getElementById("thiruthondathogai_ta").value,
             thumbnail_key,
             video_key,
             published: document.getElementById("published").checked
