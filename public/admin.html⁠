@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • 63 Nayanmargals</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 0 auto; padding: 1rem; background: #f5f5f4; }
+    .box { background: #fff; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 1rem; }
+    input, textarea, button { width: 100%; padding: 0.7rem; margin: 0.4rem 0 0.8rem; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    button { background: #b45309; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    label { font-weight: 600; font-size: 0.9rem; display: block; }
+    .row { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+    .row input { width: auto; margin: 0; }
+    #status { font-weight: 600; color: #16a34a; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h2>63 Nayanmargals Admin</h2>
+
+  <div class="box" id="login-box">
+    <label>Admin Password</label>
+    <input type="password" id="pwd" placeholder="Enter your Cloudflare secret password" />
+    <button onclick="login()">Unlock Admin</button>
+  </div>
+
+  <div class="box" id="admin-box" style="display:none;">
+    <h3>Add / Update Nayanmar</h3>
+    <label>Nayanmar Number (1–63)</label>
+    <input type="number" id="number" min="1" max="63" placeholder="e.g. 1" />
+    <label>Name (Tamil)</label>
+    <input id="name_ta" placeholder="e.g. சுந்தரமூர்த்தி நாயனார்" />
+    <label>Name (English)</label>
+    <input id="name_en" placeholder="e.g. Sundaramoorthy Nayanar" />
+    <label>Guru Poojai (Tamil)</label>
+    <input id="guru_poojai_ta" placeholder="e.g. ஆடி சுவாதி" />
+    <label>Guru Poojai (English)</label>
+    <input id="guru_poojai_en" placeholder="e.g. Aadi Swathi" />
+    <label>Summary (Tamil)</label>
+    <textarea id="summary_ta" rows="3"></textarea>
+    <label>Summary (English)</label>
+    <textarea id="summary_en" rows="3"></textarea>
+    <label>Video File (MP4 from iPad Photos/Files — under 100 MB)</label>
+    <input type="file" id="video" accept="video/mp4,video/quicktime" />
+    <div class="row">
+      <input type="checkbox" id="published" checked />
+      <label for="published">Publish immediately on website</label>
+    </div>
+    <button onclick="save()" id="save-btn">Upload & Save</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    let adminPwd = sessionStorage.getItem("adminPwd") || "";
+    if (adminPwd) showAdmin();
+
+    function login() {
+      adminPwd = document.getElementById("pwd").value;
+      sessionStorage.setItem("adminPwd", adminPwd);
+      showAdmin();
+    }
+    function showAdmin() {
+      document.getElementById("login-box").style.display = "none";
+      document.getElementById("admin-box").style.display = "block";
+    }
+
+    async function save() {
+      const btn = document.getElementById("save-btn");
+      const status = document.getElementById("status");
+      btn.disabled = true;
+      status.textContent = "Working...";
+
+      try {
+        let video_key = null;
+        const file = document.getElementById("video").files[0];
+        if (file) {
+          status.textContent = "Uploading video to Cloudflare R2...";
+          const up = await fetch("/api/admin/upload", {
+            method: "POST",
+            headers: {
+              "x-admin-password": adminPwd,
+              "x-filename": file.name,
+              "content-type": file.type || "video/mp4"
+            },
+            body: file
+          });
+          if (!up.ok) throw new Error("Upload failed (check password or file size < 100MB)");
+          const data = await up.json();
+          video_key = data.key;
+        }
+
+        status.textContent = "Saving to database...";
+        const res = await fetch("/api/admin/nayanmars", {
+          method: "POST",
+          headers: { "x-admin-password": adminPwd, "content-type": "application/json" },
+          body: JSON.stringify({
+            number: document.getElementById("number").value,
+            name_ta: document.getElementById("name_ta").value,
+            name_en: document.getElementById("name_en").value,
+            guru_poojai_ta: document.getElementById("guru_poojai_ta").value,
+            guru_poojai_en: document.getElementById("guru_poojai_en").value,
+            summary_ta: document.getElementById("summary_ta").value,
+            summary_en: document.getElementById("summary_en").value,
+            video_key,
+            published: document.getElementById("published").checked
+          })
+        });
+        if (!res.ok) throw new Error("Save failed (check your admin password)");
+        status.textContent = "Saved & live on your website!";
+      } catch (e) {
+        status.style.color = "#dc2626";
+        status.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
