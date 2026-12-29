@@ -60,7 +60,7 @@ export default {
         if (existing) return Response.json({ error: "Username already taken" }, { status: 409 });
 
         const hash = await hashPassword(password);
-        const res = await env.DB.prepare("INSERT INTO users (username, password_hash) VALUES (?, ?)").bind(u, hash).run();
+        const res = await env.DB.prepare("INSERT INTO users (username, password_hash, salt) VALUES (?, ?, '')").bind(u, hash).run();
         const token = crypto.randomUUID();
         await env.DB.prepare("INSERT INTO sessions (token, user_id) VALUES (?, ?)").bind(token, res.meta.last_row_id).run();
 
