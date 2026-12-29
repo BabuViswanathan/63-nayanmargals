@@ -4,111 +4,237 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin • 63 Nayanmargals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 0 auto; padding: 1rem; background: #f5f5f4; }
-    .box { background: #fff; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 1rem; }
-    input, textarea, button { width: 100%; padding: 0.7rem; margin: 0.4rem 0 0.8rem; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
-    button { background: #b45309; color: #fff; border: none; font-weight: 700; cursor: pointer; }
-    label { font-weight: 600; font-size: 0.9rem; display: block; }
-    .row { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 1rem; }
-    .row input { width: auto; margin: 0; }
-    #status { font-weight: 600; color: #16a34a; margin-top: 0.5rem; }
+    :root { --bg: #fdfaf6; --card: #fff; --accent: #b45309; --text: #1c1917; --muted: #57534e; --border: #d6d3d1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Noto Sans Tamil', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--accent); color: #fff; padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header a { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; background: rgba(255,255,255,0.2); padding: 0.4rem 0.8rem; border-radius: 20px; }
+    .container { max-width: 720px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
+    .card { background: var(--card); padding: 1.4rem; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 1rem; }
+    label { display: block; font-weight: 700; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select, textarea { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; font-family: inherit; background: #fff; }
+    select { font-weight: 600; background: #fefce8; border-color: #f59e0b; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; gap: 0; } }
+    .media-box { background: #fafaf9; border: 1px dashed var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    .preview-img { max-height: 140px; border-radius: 8px; display: block; margin-bottom: 0.6rem; border: 1px solid var(--border); }
+    .badge-ok { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 8px; margin-bottom: 0.6rem; }
+    .row { display: flex; align-items: center; gap: 0.6rem; margin: 0.5rem 0 1.25rem; }
+    .row input { width: 20px; height: 20px; margin: 0; }
+    .row label { margin: 0; color: var(--text); font-size: 0.95rem; }
+    button { width: 100%; padding: 0.85rem; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-logout { background: #e7e5e4; color: var(--text); width: auto; padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    #status { margin-top: 0.8rem; font-weight: 700; font-size: 0.95rem; text-align: center; }
   </style>
 </head>
 <body>
-  <h2>63 Nayanmargals Admin</h2>
+  <header>
+    <h1>Admin • 63 Nayanmargals</h1>
+    <a href="/" target="_blank">View Live Site ↗</a>
+  </header>
 
-  <div class="box" id="login-box">
-    <label>Admin Password</label>
-    <input type="password" id="pwd" placeholder="Enter your Cloudflare secret password" />
-    <button onclick="login()">Unlock Admin</button>
-  </div>
-
-  <div class="box" id="admin-box" style="display:none;">
-    <h3>Add / Update Nayanmar</h3>
-    <label>Nayanmar Number (1–63)</label>
-    <input type="number" id="number" min="1" max="63" placeholder="e.g. 1" />
-    <label>Name (Tamil)</label>
-    <input id="name_ta" placeholder="e.g. சுந்தரமூர்த்தி நாயனார்" />
-    <label>Name (English)</label>
-    <input id="name_en" placeholder="e.g. Sundaramoorthy Nayanar" />
-    <label>Guru Poojai (Tamil)</label>
-    <input id="guru_poojai_ta" placeholder="e.g. ஆடி சுவாதி" />
-    <label>Guru Poojai (English)</label>
-    <input id="guru_poojai_en" placeholder="e.g. Aadi Swathi" />
-    <label>Summary (Tamil)</label>
-    <textarea id="summary_ta" rows="3"></textarea>
-    <label>Summary (English)</label>
-    <textarea id="summary_en" rows="3"></textarea>
-          <label>சேக்கிழார் புராணம் (Sekkizhar Puranam)</label>
-      <textarea id="sekkizhar_puranam_ta" rows="4" placeholder="சேக்கிழார் புராணம் / பாடல்..."></textarea>
-    <label>Video File (MP4 from iPad Photos/Files — under 100 MB)</label>
-    <input type="file" id="video" accept="video/mp4,video/quicktime" />
-    <div class="row">
-      <input type="checkbox" id="published" checked />
-      <label for="published">Publish immediately on website</label>
+  <div class="container">
+    <!-- Login Box -->
+    <div class="card" id="login-box">
+      <label>Admin Password</label>
+      <input type="password" id="pwd" placeholder="Enter your Cloudflare ADMIN_PASSWORD" />
+      <button onclick="login()">Unlock Admin Dashboard</button>
     </div>
-    <button onclick="save()" id="save-btn">Upload & Save</button>
-    <div id="status"></div>
+
+    <!-- Main Editor -->
+    <div class="card" id="admin-box" style="display:none;">
+      <div class="top-bar">
+        <strong style="font-size:1.05rem;">Select & Edit Nayanmar</strong>
+        <button class="btn-logout" onclick="logout()">Lock</button>
+      </div>
+
+      <label for="nayanmar-select">Choose Nayanmar (1–63)</label>
+      <select id="nayanmar-select" onchange="fillForm()"></select>
+
+      <div class="grid-2">
+        <div>
+          <label>Name (Tamil)</label>
+          <input id="name_ta" />
+        </div>
+        <div>
+          <label>Name (English)</label>
+          <input id="name_en" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Guru Poojai (Tamil)</label>
+          <input id="guru_poojai_ta" />
+        </div>
+        <div>
+          <label>Guru Poojai (English)</label>
+          <input id="guru_poojai_en" />
+        </div>
+      </div>
+
+      <label>Summary (Tamil)</label>
+      <textarea id="summary_ta" rows="3" placeholder="தமிழ் சுருக்கம்..."></textarea>
+
+      <label>Summary (English)</label>
+      <textarea id="summary_en" rows="3" placeholder="Short English summary..."></textarea>
+
+      <label>சேக்கிழார் புராணம் (Sekkizhar Puranam)</label>
+      <textarea id="sekkizhar_puranam_ta" rows="4" placeholder="சேக்கிழார் புராணம் / பாடல்..."></textarea>
+
+      <div class="media-box">
+        <label>Nayanmar Picture (Card Thumbnail)</label>
+        <div id="thumb-preview"></div>
+        <input type="file" id="thumb-file" accept="image/*" style="margin-bottom:0;" />
+      </div>
+
+      <div class="media-box">
+        <label>Video File (MP4 / MOV — under 100 MB)</label>
+        <div id="video-preview"></div>
+        <input type="file" id="video-file" accept="video/mp4,video/quicktime" style="margin-bottom:0;" />
+      </div>
+
+      <div class="row">
+        <input type="checkbox" id="published" checked />
+        <label for="published">Published (visible on website)</label>
+      </div>
+
+      <button onclick="save()" id="save-btn">Save & Upload Changes</button>
+      <div id="status"></div>
+    </div>
   </div>
 
   <script>
     let adminPwd = sessionStorage.getItem("adminPwd") || "";
+    let allNayanmars = [];
+
     if (adminPwd) showAdmin();
 
     function login() {
-      adminPwd = document.getElementById("pwd").value;
+      adminPwd = document.getElementById("pwd").value.trim();
+      if (!adminPwd) return;
       sessionStorage.setItem("adminPwd", adminPwd);
       showAdmin();
     }
-    function showAdmin() {
+
+    function logout() {
+      adminPwd = "";
+      sessionStorage.removeItem("adminPwd");
+      document.getElementById("admin-box").style.display = "none";
+      document.getElementById("login-box").style.display = "block";
+    }
+
+    async function showAdmin() {
       document.getElementById("login-box").style.display = "none";
       document.getElementById("admin-box").style.display = "block";
+      await loadNayanmars();
+    }
+
+    async function loadNayanmars(keepNum = null) {
+      const res = await fetch("/api/nayanmars", { headers: { "x-admin-password": adminPwd } });
+      allNayanmars = await res.json();
+      const sel = document.getElementById("nayanmar-select");
+      sel.innerHTML = allNayanmars.map(n => {
+        const icon = n.video_key ? "🎬 " : "";
+        return `<option value="${n.number}">${icon}#${n.number} — ${n.name_ta} (${n.name_en})</option>`;
+      }).join("");
+      if (keepNum) sel.value = String(keepNum);
+      fillForm();
+    }
+
+    function fillForm() {
+      const num = Number(document.getElementById("nayanmar-select").value);
+      const n = allNayanmars.find(x => x.number === num);
+      if (!n) return;
+
+      document.getElementById("name_ta").value = n.name_ta || "";
+      document.getElementById("name_en").value = n.name_en || "";
+      document.getElementById("guru_poojai_ta").value = n.guru_poojai_ta || "";
+      document.getElementById("guru_poojai_en").value = n.guru_poojai_en || "";
+      document.getElementById("summary_ta").value = n.summary_ta || "";
+      document.getElementById("summary_en").value = n.summary_en || "";
+      document.getElementById("sekkizhar_puranam_ta").value = n.sekkizhar_puranam_ta || "";
+      document.getElementById("published").checked = Boolean(n.published);
+      document.getElementById("thumb-file").value = "";
+      document.getElementById("video-file").value = "";
+      document.getElementById("status").textContent = "";
+
+      document.getElementById("thumb-preview").innerHTML = n.thumbnail_key
+        ? `<img class="preview-img" src="/media/${n.thumbnail_key}" alt="Current picture" />`
+        : `<small style="color:#78716c;display:block;margin-bottom:0.5rem;">No picture uploaded yet</small>`;
+
+      document.getElementById("video-preview").innerHTML = n.video_key
+        ? `<span class="badge-ok">✓ Video uploaded</span>`
+        : `<small style="color:#78716c;display:block;margin-bottom:0.5rem;">No video uploaded yet</small>`;
+    }
+
+    async function uploadFile(file) {
+      const up = await fetch("/api/admin/upload", {
+        method: "POST",
+        headers: {
+          "x-admin-password": adminPwd,
+          "x-filename": file.name,
+          "content-type": file.type || "application/octet-stream"
+        },
+        body: file
+      });
+      if (!up.ok) throw new Error("Upload failed (check admin password or file size < 100MB)");
+      const data = await up.json();
+      return data.key;
     }
 
     async function save() {
       const btn = document.getElementById("save-btn");
       const status = document.getElementById("status");
+      const num = Number(document.getElementById("nayanmar-select").value);
       btn.disabled = true;
+      status.style.color = "#b45309";
       status.textContent = "Working...";
 
       try {
+        let thumbnail_key = null;
         let video_key = null;
-        const file = document.getElementById("video").files[0];
-        if (file) {
-          status.textContent = "Uploading video to Cloudflare R2...";
-          const up = await fetch("/api/admin/upload", {
-            method: "POST",
-            headers: {
-              "x-admin-password": adminPwd,
-              "x-filename": file.name,
-              "content-type": file.type || "video/mp4"
-            },
-            body: file
-          });
-          if (!up.ok) throw new Error("Upload failed (check password or file size < 100MB)");
-          const data = await up.json();
-          video_key = data.key;
+
+        const thumbFile = document.getElementById("thumb-file").files[0];
+        if (thumbFile) {
+          status.textContent = "Uploading Nayanmar picture...";
+          thumbnail_key = await uploadFile(thumbFile);
         }
 
-        status.textContent = "Saving to database...";
+        const videoFile = document.getElementById("video-file").files[0];
+        if (videoFile) {
+          status.textContent = "Uploading video to Cloudflare R2...";
+          video_key = await uploadFile(videoFile);
+        }
+
+        status.textContent = "Saving details...";
         const res = await fetch("/api/admin/nayanmars", {
           method: "POST",
           headers: { "x-admin-password": adminPwd, "content-type": "application/json" },
           body: JSON.stringify({
-            number: document.getElementById("number").value,
+            number: num,
             name_ta: document.getElementById("name_ta").value,
             name_en: document.getElementById("name_en").value,
             guru_poojai_ta: document.getElementById("guru_poojai_ta").value,
             guru_poojai_en: document.getElementById("guru_poojai_en").value,
             summary_ta: document.getElementById("summary_ta").value,
             summary_en: document.getElementById("summary_en").value,
+            sekkizhar_puranam_ta: document.getElementById("sekkizhar_puranam_ta").value,
+            thumbnail_key,
             video_key,
             published: document.getElementById("published").checked
           })
         });
         if (!res.ok) throw new Error("Save failed (check your admin password)");
-        status.textContent = "Saved & live on your website!";
+
+        await loadNayanmars(num);
+        status.style.color = "#15803d";
+        status.textContent = "✓ Saved & live on your website!";
       } catch (e) {
         status.style.color = "#dc2626";
         status.textContent = e.message;
