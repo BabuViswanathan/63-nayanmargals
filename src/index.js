@@ -156,5 +156,5 @@ export default {
 
     // 7. Static HTML pages
     return env.ASSETS.fetch(request);
-  },
+  }
 };
