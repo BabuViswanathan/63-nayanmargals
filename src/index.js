@@ -122,8 +122,8 @@ export default {
           return Response.json({ key });
         }
 
-        // Save or update Nayanmar details (including Sekkizhar Puranam & picture)
-                if (path === "/api/admin/nayanmars" && request.method === "POST") {
+        // Save or update Nayanmar details (including Thiruthondathogai & picture)
+        if (path === "/api/admin/nayanmars" && request.method === "POST") {
           const d = await request.json();
           await env.DB.prepare(`
             INSERT INTO nayanmars (number, name_en, name_ta, guru_poojai_en, guru_poojai_ta, summary_en, summary_ta, thiruthondathogai_ta, video_key, thumbnail_key, published)
@@ -145,6 +145,7 @@ export default {
           ).run();
           return Response.json({ ok: true });
         }
+      }
 
       // 7. Serve static frontend files (public/index.html, public/admin.html)
       return env.ASSETS.fetch(request);
