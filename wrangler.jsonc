@@ -1,0 +1,23 @@
+{
+  "name": "63-nayanmargals",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+    "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nayanmargal-db",
+      "database_id": "863df05d-dc7e-4762-b7e3-fa84052c2dca"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "VIDEOS",
+      "bucket_name": "nayanmargal-videos"
+    }
+  ]
+}
