@@ -134,12 +134,13 @@ export default {
       if (path === "/api/admin/nayanmars" && request.method === "POST") {
         const d = await request.json();
         await env.DB.prepare(`
-          INSERT INTO nayanmars (number, name_en, name_ta, guru_poojai_en, guru_poojai_ta, summary_en, summary_ta, video_key, thumbnail_key, published)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO nayanmars (number, name_en, name_ta, guru_poojai_en, guru_poojai_ta, summary_en, summary_ta, sekkizhar_puranam_ta, video_key, thumbnail_key, published)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT(number) DO UPDATE SET
             name_en=excluded.name_en, name_ta=excluded.name_ta,
             guru_poojai_en=excluded.guru_poojai_en, guru_poojai_ta=excluded.guru_poojai_ta,
             summary_en=excluded.summary_en, summary_ta=excluded.summary_ta,
+            sekkizhar_puranam_ta=excluded.sekkizhar_puranam_ta,
             video_key=COALESCE(excluded.video_key, nayanmars.video_key),
             thumbnail_key=COALESCE(excluded.thumbnail_key, nayanmars.thumbnail_key),
             published=excluded.published
@@ -147,10 +148,12 @@ export default {
           Number(d.number), d.name_en, d.name_ta,
           d.guru_poojai_en || "", d.guru_poojai_ta || "",
           d.summary_en || "", d.summary_ta || "",
+          d.sekkizhar_puranam_ta || "",
           d.video_key || null, d.thumbnail_key || null, d.published ? 1 : 0
         ).run();
         return Response.json({ ok: true });
       }
+
     // 7. Static HTML pages
     return env.ASSETS.fetch(request);
   },
