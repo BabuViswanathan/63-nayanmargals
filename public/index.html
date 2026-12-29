@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>63 Nayanmargals | 63 நாயன்மார்கள்</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fdfaf6; --card: #fff; --accent: #b45309; --text: #1c1917; --muted: #57534e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Noto Sans Tamil', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--accent); color: #fff; padding: 1rem; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .lang-btn { background: #fff; color: var(--accent); border: none; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; cursor: pointer; }
+    .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+    .search { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .badge { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+    .card h2 { margin: 0; font-size: 1.1rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    video { width: 100%; border-radius: 8px; background: #000; }
+    .share { display: inline-block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="site-title">பெரிய புராணம் • 63 நாயன்மார்கள்</h1>
+    <button class="lang-btn" onclick="toggleLang()" id="lang-btn">English</button>
+  </header>
+  <div class="container">
+    <input class="search" id="search" placeholder="தேடுங்கள் / Search Nayanmar..." oninput="render()" />
+    <div class="grid" id="grid">Loading...</div>
+  </div>
+  <script>
+    let lang = "ta", items = [];
+    async function load() {
+      const res = await fetch("/api/nayanmars");
+      items = await res.json();
+      render();
+    }
+    function toggleLang() {
+      lang = lang === "ta" ? "en" : "ta";
+      document.getElementById("site-title").textContent = lang === "ta" ? "பெரிய புராணம் • 63 நாயன்மார்கள்" : "Periya Puranam • 63 Nayanmargals";
+      document.getElementById("lang-btn").textContent = lang === "ta" ? "English" : "தமிழ்";
+      render();
+    }
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const filtered = items.filter(i => (i.name_ta + " " + i.name_en).toLowerCase().includes(q));
+      const grid = document.getElementById("grid");
+      if (!filtered.length) { grid.innerHTML = "<p>No stories published yet.</p>"; return; }
+      grid.innerHTML = filtered.map(i => {
+        const name = lang === "ta" ? i.name_ta : i.name_en;
+        const poojai = lang === "ta" ? i.guru_poojai_ta : i.guru_poojai_en;
+        const summary = lang === "ta" ? i.summary_ta : i.summary_en;
+        const shareText = encodeURIComponent(`${name} - ${location.href}`);
+        return `
+          <div class="card">
+            <span class="badge">#${i.number} ${poojai ? "• " + poojai : ""}</span>
+            <h2>${name}</h2>
+            ${i.video_key ? `<video controls playsinline preload="metadata" src="/media/${i.video_key}"></video>` : ""}
+            <p>${summary}</p>
+            <a class="share" href="https://wa.me/?text=${shareText}" target="_blank">
+              ${lang === "ta" ? "WhatsApp-இல் பகிரவும்" : "Share on WhatsApp"}
+            </a>
+          </div>`;
+      }).join("");
+    }
+    load();
+  </script>
+</body>
+</html>
