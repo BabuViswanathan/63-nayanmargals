@@ -127,8 +127,9 @@
         const res = await fetch("/api/admin/verify", {
           headers: { "x-admin-password": inputPwd }
         });
-        if (!res.ok) {
-          err.textContent = "Incorrect admin password.";
+                if (!res.ok) {
+          const msg = await res.text();
+          err.textContent = `Error (${res.status}): ${msg}`;
           return;
         }
         err.textContent = "";
