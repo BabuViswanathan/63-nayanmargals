@@ -19,5 +19,8 @@
       "binding": "VIDEOS",
       "bucket_name": "nayanmargal-videos"
     }
-  ]
+  ],
+  "vars": {
+  "ADMIN_PASSWORD": "Angayi"
+}
 }
