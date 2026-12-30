@@ -40,7 +40,7 @@ export default {
 
       // 2. Get Nayanmars list (admin gets all 63; public gets published only)
       if (path === "/api/nayanmars" && request.method === "GET") {
-        const isAdmin = request.headers.get("x-admin-password") === env.ADMIN_PASSWORD;
+        const isAdmin = env.ADMIN_PASSWORD && (request.headers.get("x-admin-password") || "").trim() === env.ADMIN_PASSWORD.trim();
         const query = isAdmin
           ? "SELECT * FROM nayanmars ORDER BY number ASC"
           : "SELECT * FROM nayanmars WHERE published = 1 ORDER BY number ASC";
@@ -106,9 +106,8 @@ export default {
       }
 
       // 6. Admin Routes (Protected by ADMIN_PASSWORD)
-            // 6. Admin Routes (Protected by ADMIN_PASSWORD)
-            // 6. Admin Routes (Protected by ADMIN_PASSWORD)
-              if (!env.ADMIN_PASSWORD) {
+      if (path.startsWith("/api/admin/")) {
+        if (!env.ADMIN_PASSWORD) {
           return Response.json({ error: "Missing ADMIN_PASSWORD", available_keys: Object.keys(env) }, { status: 500 });
         }
         if ((request.headers.get("x-admin-password") || "").trim() !== env.ADMIN_PASSWORD.trim()) {
@@ -117,7 +116,6 @@ export default {
         if (path === "/api/admin/verify") {
           return Response.json({ ok: true });
         }
-
 
         // Upload image or video to R2
         if (path === "/api/admin/upload" && request.method === "POST") {
