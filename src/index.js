@@ -107,11 +107,14 @@ export default {
 
       // 6. Admin Routes (Protected by ADMIN_PASSWORD)
             // 6. Admin Routes (Protected by ADMIN_PASSWORD)
+            // 6. Admin Routes (Protected by ADMIN_PASSWORD)
       if (path.startsWith("/api/admin/")) {
-        if (request.headers.get("x-admin-password") !== env.ADMIN_PASSWORD) {
-          return Response.json({ error: "Unauthorized" }, { status: 401 });
+        if (!env.ADMIN_PASSWORD) {
+          return Response.json({ error: "ADMIN_PASSWORD is not set in Cloudflare runtime secrets" }, { status: 500 });
         }
-
+        if ((request.headers.get("x-admin-password") || "").trim() !== env.ADMIN_PASSWORD.trim()) {
+          return Response.json({ error: "Password mismatch" }, { status: 401 });
+        }
         if (path === "/api/admin/verify") {
           return Response.json({ ok: true });
         }
