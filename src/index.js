@@ -106,10 +106,16 @@ export default {
       }
 
       // 6. Admin Routes (Protected by ADMIN_PASSWORD)
+            // 6. Admin Routes (Protected by ADMIN_PASSWORD)
       if (path.startsWith("/api/admin/")) {
         if (request.headers.get("x-admin-password") !== env.ADMIN_PASSWORD) {
           return Response.json({ error: "Unauthorized" }, { status: 401 });
         }
+
+        if (path === "/api/admin/verify") {
+          return Response.json({ ok: true });
+        }
+
 
         // Upload image or video to R2
         if (path === "/api/admin/upload" && request.method === "POST") {
