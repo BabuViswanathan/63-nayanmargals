@@ -6,36 +6,140 @@
   <title>63 Nayanmargals | 63 நாயன்மார்கள்</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #fdfaf6; --card: #fff; --accent: #b45309; --text: #1c1917; --muted: #57534e; --green: #15803d; }
+    :root {
+      --bg: #faf5eb;
+      --card: #fffdf9;
+      --temple: #4a1212;
+      --temple-dark: #2c0808;
+      --gold: #d97706;
+      --gold-light: #fcd34d;
+      --text: #1c1917;
+      --muted: #57534e;
+      --green: #15803d;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Noto Sans Tamil', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    header { background: var(--accent); color: #fff; padding: 0.9rem 1rem; position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 1.05rem; cursor: pointer; }
-    .btn-sm { background: #fff; color: var(--accent); border: none; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .container { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
-    .progress-bar { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 0.65rem 1rem; border-radius: 10px; margin-bottom: 1rem; display: none; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600; }
-    .search { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d6d3d1; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; background: #fff; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Tamil', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
 
-    /* Card Grid with Low-Opacity Background Image */
-     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    /* Temple Header with Vibhuti Accent */
+    header {
+      background: linear-gradient(90deg, var(--temple-dark), var(--temple), var(--temple-dark));
+      color: #fff;
+      padding: 0.85rem 1.1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 3px 12px rgba(44, 8, 8, 0.25);
+    }
+    .brand { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+    .vibhuti { display: flex; flex-direction: column; gap: 3px; }
+    .vibhuti span { display: block; width: 18px; height: 2px; background: #fef3c7; border-radius: 2px; }
+    header h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.01em; color: #fef3c7; }
+    .btn-sm {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: 1px solid #fde68a;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Divine Lord Shiva Hero Banner */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(44, 8, 8, 0.72) 0%, rgba(74, 18, 18, 0.85) 100%),
+        url('/shiva-banner.jpg') center/cover no-repeat,
+        radial-gradient(circle at center, #6b1d1d 0%, #2c0808 100%);
+      color: #fef3c7;
+      text-align: center;
+      padding: 2.2rem 1rem 2rem;
+      border-bottom: 3px solid var(--gold);
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+    .shiva-emblem {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 0.6rem;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.6));
+    }
+    .mantra {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+    }
+    .hero h2 { margin: 0 0 0.35rem; font-size: 1.45rem; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .hero p { margin: 0; font-size: 0.9rem; color: #fde68a; opacity: 0.92; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 1.15rem 1rem 2.5rem; }
+    .progress-bar {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .search {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e7d8c5;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 1.1rem;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(74, 18, 18, 0.04);
+    }
+    .search:focus { outline: none; border-color: var(--gold); }
+
+    /* Visiting-Card Grid with Low-Opacity Background Image */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
     .card {
       position: relative;
-      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      background: linear-gradient(145deg, #fffdf7, #fef3c7);
       border-radius: 14px;
       overflow: hidden;
-      min-height: 145px;
+      min-height: 148px;
       padding: 1rem 1.15rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      box-shadow: 0 3px 10px rgba(74, 18, 18, 0.08);
       cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.15s;
+      border: 1.5px solid #f3d59b;
+      border-top: 4px solid var(--temple);
+      transition: transform 0.15s, box-shadow 0.15s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .card:active { transform: scale(0.98); }
-    .card.is-watched { border-color: #22c55e; background: linear-gradient(145deg, #f0fdf4, #dcfce7); }
+    .card.is-watched {
+      border-color: #22c55e;
+      border-top-color: var(--green);
+      background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+    }
 
     .card-bg {
       position: absolute;
@@ -49,59 +153,75 @@
     }
     .card-watermark {
       position: absolute;
-      right: 10px;
+      right: 12px;
       bottom: 6px;
-      font-size: 3rem;
-      opacity: 0.12;
+      font-size: 2.6rem;
+      color: var(--temple);
+      opacity: 0.1;
       z-index: 0;
       pointer-events: none;
     }
 
     .card-top, .card-body { position: relative; z-index: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; }
-    .num-pill { background: rgba(28,25,23,0.82); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 12px; }
-    .watched-pill { background: var(--green); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.7rem; }
+    .num-pill { background: var(--temple); color: #fef3c7; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 12px; }
+    .watched-pill { background: var(--green); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 12px; }
 
-    .name-ta { font-size: 0.96rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 0.2rem; }
-    .name-en { font-size: 0.82rem; font-weight: 600; color: #44403c; line-height: 1.3; }
-    .poojai { font-size: 0.74rem; color: var(--accent); margin-top: 0.45rem; font-weight: 700; }
+    .name-ta { font-size: 1rem; font-weight: 700; color: var(--temple-dark); line-height: 1.35; margin-bottom: 0.2rem; }
+    .name-en { font-size: 0.84rem; font-weight: 600; color: #44403c; line-height: 1.3; }
+    .poojai { font-size: 0.76rem; color: #9a3412; margin-top: 0.45rem; font-weight: 700; }
 
     /* Dedicated Nayanmar Detail Page */
     .detail-page { max-width: 760px; margin: 0 auto; }
     .back-btn {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      background: #e7e5e4; color: var(--text); border: none;
+      background: #efe5d5; color: var(--temple-dark); border: 1px solid #d6c3a5;
       padding: 0.55rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
       cursor: pointer; margin-bottom: 1rem;
     }
-    .detail-card { background: #fff; border-radius: 16px; padding: 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .detail-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 3px 14px rgba(74, 18, 18, 0.08);
+      border-top: 4px solid var(--temple);
+    }
     .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .detail-head h2 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--text); }
+    .detail-head h2 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--temple-dark); }
     .detail-head .sub-en { margin: 0; font-size: 1rem; font-weight: 600; color: var(--muted); }
-    .detail-thumb { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; border: 2px solid #fde68a; }
+    .detail-thumb { width: 78px; height: 78px; border-radius: 12px; object-fit: cover; border: 2px solid var(--gold); }
 
     .video-section { margin-bottom: 1.15rem; }
     .video-section video { width: 100%; border-radius: 12px; background: #000; display: block; max-height: 65vh; }
-    .no-video { background: #f5f5f4; color: var(--muted); padding: 2rem 1rem; text-align: center; border-radius: 12px; font-size: 0.95rem; }
+    .no-video { background: #faf5eb; color: var(--muted); padding: 2rem 1rem; text-align: center; border-radius: 12px; font-size: 0.95rem; border: 1px dashed #d6c3a5; }
 
     .info-section { margin-bottom: 1rem; }
-    .info-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); margin-bottom: 0.3rem; }
+    .info-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin-bottom: 0.3rem; }
     .info-text { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin: 0; white-space: pre-line; }
     .info-text.en { color: var(--muted); margin-top: 0.35rem; }
-    .poojai-banner { background: #fafaf9; border: 1px solid #e7e5e4; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 600; }
-    .puranam-box { background: #fef3c7; border-left: 4px solid var(--accent); padding: 0.95rem 1rem; border-radius: 10px; margin-bottom: 1.1rem; font-size: 0.95rem; line-height: 1.75; }
-    .puranam-box strong { color: #92400e; display: block; margin-bottom: 0.35rem; }
+    .poojai-banner { background: #faf5eb; border: 1px solid #e7d8c5; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 600; }
+    .puranam-box { background: #fef3c7; border-left: 4px solid var(--temple); padding: 0.95rem 1rem; border-radius: 10px; margin-bottom: 1.1rem; font-size: 0.95rem; line-height: 1.75; }
+    .puranam-box strong { color: var(--temple); display: block; margin-bottom: 0.35rem; }
 
     .action-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
     .btn { flex: 1; min-width: 150px; padding: 0.8rem; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-align: center; text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--temple); color: #fef3c7; }
     .btn-green { background: var(--green); color: #fff; }
-    .btn-sec { background: #e7e5e4; color: var(--text); }
+    .btn-sec { background: #efe5d5; color: var(--temple-dark); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: var(--temple);
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
 
     /* Login Modal */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
-    .modal { background: #fff; padding: 1.25rem; border-radius: 16px; width: 100%; max-width: 360px; position: relative; }
-    .modal h3 { margin: 0 0 0.8rem; font-size: 1.15rem; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
+    .modal { background: #fff; padding: 1.25rem; border-radius: 16px; width: 100%; max-width: 360px; position: relative; border-top: 4px solid var(--temple); }
+    .modal h3 { margin: 0 0 0.8rem; font-size: 1.15rem; color: var(--temple-dark); }
     .modal input { width: 100%; padding: 0.7rem; margin-bottom: 0.75rem; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 1rem; }
     .close-x { position: absolute; top: 12px; right: 12px; background: #e7e5e4; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
     #auth-err { color: #dc2626; font-size: 0.85rem; margin-bottom: 0.5rem; }
@@ -109,14 +229,41 @@
 </head>
 <body>
   <header>
-    <h1 onclick="goHome()">63 நாயன்மார்கள் • 63 Nayanmargals</h1>
+    <div class="brand" onclick="goHome()">
+      <div class="vibhuti" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>63 நாயன்மார்கள் • 63 Nayanmargals</h1>
+    </div>
     <button class="btn-sm" onclick="openAuth()" id="auth-btn">Login</button>
   </header>
+
+  <!-- Divine Lord Shiva Hero Banner -->
+  <section class="hero" id="hero-banner">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <svg class="shiva-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 8C24.5 8 20 14 20 22V38H44V22C44 14 39.5 8 32 8Z" fill="url(#goldGrad)"/>
+        <path d="M24 21H40M24 26H40M24 31H40" stroke="#4a1212" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="26" r="2.2" fill="#dc2626"/>
+        <path d="M12 38H52C52 43 47 46 32 46C17 46 12 43 12 38Z" fill="url(#goldGrad)"/>
+        <rect x="18" y="46" width="28" height="4" rx="2" fill="#f59e0b"/>
+        <rect x="14" y="51" width="36" height="5" rx="2.5" fill="#d97706"/>
+        <defs>
+          <linearGradient id="goldGrad" x1="32" y1="8" x2="32" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fef08a"/>
+            <stop offset="1" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="mantra">திருச்சிற்றம்பலம் • ஓம் நமசிவாய</div>
+      <h2>அறுபத்து மூவர் திருத்தொண்டர் வரலாறு</h2>
+      <p>Sacred Lives &amp; Stories of the 63 Nayanmargals</p>
+    </div>
+  </section>
 
   <div class="container">
     <div class="progress-bar" id="progress-bar">
       <span id="progress-text"></span>
-      <button class="btn-sm" onclick="logout()" style="background:#b45309;color:#fff;">Logout</button>
+      <button class="btn-sm" onclick="logout()">Logout</button>
     </div>
 
     <!-- Home Grid View -->
@@ -128,6 +275,10 @@
     <!-- Dedicated Nayanmar Detail Page -->
     <div id="detail-view" class="detail-page" style="display:none;"></div>
   </div>
+
+  <footer>
+    தென்னாடுடைய சிவனே போற்றி • எந்நாட்டவர்க்கும் இறைவா போற்றி
+  </footer>
 
   <!-- Login Modal -->
   <div class="modal-bg" id="auth-modal">
@@ -159,11 +310,14 @@
 
     function syncRoute() {
       const n = Number(new URLSearchParams(location.search).get("n"));
+      const hero = document.getElementById("hero-banner");
       if (n && items.some(x => x.number === n)) {
         activeNum = n;
+        hero.style.display = "none";
         renderDetail(n);
       } else {
         activeNum = null;
+        hero.style.display = "block";
         document.getElementById("detail-view").style.display = "none";
         document.getElementById("list-view").style.display = "block";
         renderGrid();
@@ -269,7 +423,7 @@
           <div class="card ${isDone ? "is-watched" : ""}" onclick="openPage(${i.number})">
             ${i.thumbnail_key
               ? `<img class="card-bg" src="/media/${i.thumbnail_key}" alt="" loading="lazy" />`
-              : `<div class="card-watermark">🙏</div>`
+              : `<div class="card-watermark">ॐ</div>`
             }
             <div class="card-top">
               <span class="num-pill">#${i.number}</span>
@@ -325,12 +479,11 @@
               ${i.summary_en ? `<p class="info-text en">${i.summary_en}</p>` : ""}
             </div>` : ""}
 
-           ${i.thiruthondathogai_ta ? `
+          ${i.thiruthondathogai_ta ? `
             <div class="puranam-box">
               <strong>திருத்தொண்டத்தொகை</strong>
               <div style="white-space:pre-line;">${i.thiruthondathogai_ta}</div>
             </div>` : ""}
-
 
           <div class="action-row">
             <button class="btn ${isDone ? "btn-green" : "btn-sec"}" onclick="toggleWatched(${i.number})">
